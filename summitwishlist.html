@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>7 SUMMIT EAST JAVA — Wishlist</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+:root{
+    --bg:#050505;
+    --card:#101010;
+    --card2:#151515;
+    --text:#ffffff;
+    --muted:#999;
+    --line:rgba(255,255,255,.1);
+    --accent:#d9ff00;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:
+        radial-gradient(circle at 50% -10%,rgba(255,255,255,.08),transparent 35%),
+        var(--bg);
+    color:var(--text);
+    font-family:'Montserrat',sans-serif;
+    min-height:100vh;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    min-height:100vh;
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px 20px;
+}
+
+header::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        linear-gradient(to bottom,
+        rgba(0,0,0,.25),
+        rgba(0,0,0,.75) 75%,
+        var(--bg));
+    z-index:1;
+}
+
+.mountain-bg{
+    position:absolute;
+    inset:0;
+    background:
+        linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.65)),
+        url("16269.jpg") center/cover no-repeat;
+    filter:brightness(.7);
+    transform:scale(1.03);
+    animation:zoom 14s ease-in-out infinite alternate;
+}
+
+@keyframes zoom{
+    from{transform:scale(1.03)}
+    to{transform:scale(1.1)}
+}
+
+.hero{
+    position:relative;
+    z-index:2;
+    max-width:900px;
+}
+
+.small-title{
+    letter-spacing:7px;
+    font-size:12px;
+    color:#ccc;
+    font-weight:600;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(55px,10vw,120px);
+    line-height:.9;
+    letter-spacing:-4px;
+}
+
+.hero h1 span{
+    display:block;
+    font-family:'Montserrat',sans-serif;
+    font-size:clamp(18px,3vw,32px);
+    letter-spacing:9px;
+    margin-top:22px;
+    font-weight:500;
+}
+
+.hero p{
+    max-width:600px;
+    margin:28px auto;
+    color:#ccc;
+    line-height:1.8;
+    font-size:14px;
+}
+
+.explore-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:15px 25px;
+    border:1px solid rgba(255,255,255,.5);
+    color:white;
+    text-decoration:none;
+    border-radius:100px;
+    font-size:12px;
+    letter-spacing:2px;
+    transition:.3s;
+}
+
+.explore-btn:hover{
+    background:white;
+    color:black;
+}
+
+/* ================= MAIN ================= */
+
+main{
+    width:min(1150px,92%);
+    margin:auto;
+    padding:90px 0;
+}
+
+.section-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    gap:20px;
+    margin-bottom:40px;
+}
+
+.section-heading h2{
+    font-family:'Playfair Display',serif;
+    font-size:45px;
+}
+
+.section-heading p{
+    color:var(--muted);
+    font-size:13px;
+    max-width:400px;
+    line-height:1.7;
+}
+
+/* ================= PROGRESS ================= */
+
+.progress-box{
+    background:linear-gradient(135deg,#111,#090909);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:25px;
+    margin-bottom:45px;
+}
+
+.progress-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.progress-top strong{
+    font-size:14px;
+    letter-spacing:1px;
+}
+
+#progressText{
+    color:var(--accent);
+    font-weight:800;
+}
+
+.progress-track{
+    height:7px;
+    width:100%;
+    background:#292929;
+    border-radius:50px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:100%;
+    width:0%;
+    background:var(--accent);
+    border-radius:50px;
+    transition:.6s cubic-bezier(.2,.8,.2,1);
+}
+
+/* ================= CARDS ================= */
+
+.mountains{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.mountain-card{
+    position:relative;
+    min-height:430px;
+    border-radius:24px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    background:#111;
+    transition:.45s;
+}
+
+.mountain-card:hover{
+    transform:translateY(-7px);
+    border-color:rgba(255,255,255,.35);
+}
+
+.mountain-card.completed{
+    border-color:var(--accent);
+}
+
+.card-image{
+    position:absolute;
+    inset:0;
+    background-size:cover;
+    background-position:center;
+    transition:.6s;
+}
+
+.mountain-card:hover .card-image{
+    transform:scale(1.06);
+}
+
+.card-overlay{
+    position:absolute;
+    inset:0;
+    background:
+        linear-gradient(
+            to top,
+            rgba(0,0,0,.95),
+            rgba(0,0,0,.3) 60%,
+            rgba(0,0,0,.1)
+        );
+}
+
+.card-content{
+    position:absolute;
+    inset:auto 25px 25px 25px;
+    z-index:2;
+}
+
+.number{
+    color:#aaa;
+    font-size:11px;
+    letter-spacing:4px;
+    margin-bottom:8px;
+}
+
+.card-content h3{
+    font-family:'Playfair Display',serif;
+    font-size:38px;
+    margin-bottom:4px;
+}
+
+.height{
+    color:#ddd;
+    font-size:12px;
+    letter-spacing:2px;
+    margin-bottom:20px;
+}
+
+.card-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.status{
+    font-size:10px;
+    letter-spacing:2px;
+    color:#aaa;
+}
+
+.check-button{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.4);
+    background:rgba(0,0,0,.4);
+    color:white;
+    cursor:pointer;
+    font-size:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:.3s;
+    backdrop-filter:blur(8px);
+}
+
+.check-button:hover{
+    transform:scale(1.1);
+    border-color:var(--accent);
+}
+
+.mountain-card.completed .check-button{
+    background:var(--accent);
+    color:#000;
+    border-color:var(--accent);
+}
+
+.mountain-card.completed .status{
+    color:var(--accent);
+}
+
+/* ================= IMAGES ================= */
+
+.semeru{
+    background-image:url("16269.jpg");
+    background-position:top;
+}
+
+.raung{
+    background-image:url("16269.jpg");
+    background-position:center 16%;
+}
+
+.arjuno{
+    background-image:url("16269.jpg");
+    background-position:center 32%;
+}
+
+.lawu{
+    background-image:url("16269.jpg");
+    background-position:center 48%;
+}
+
+.welirang{
+    background-image:url("16269.jpg");
+    background-position:center 63%;
+}
+
+.argopuro{
+    background-image:url("16269.jpg");
+    background-position:center 78%;
+}
+
+.butak{
+    background-image:url("16269.jpg");
+    background-position:center 94%;
+}
+
+/* ================= RESET ================= */
+
+.reset-area{
+    text-align:center;
+    margin-top:50px;
+}
+
+.reset-btn{
+    background:none;
+    border:1px solid #333;
+    color:#777;
+    padding:12px 20px;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:11px;
+    letter-spacing:1px;
+    transition:.3s;
+}
+
+.reset-btn:hover{
+    border-color:#777;
+    color:white;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    border-top:1px solid var(--line);
+    padding:35px 20px;
+    text-align:center;
+    color:#666;
+    font-size:11px;
+    letter-spacing:2px;
+}
+
+footer strong{
+    color:#aaa;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:700px){
+
+    header{
+        min-height:90vh;
+    }
+
+    .hero h1{
+        letter-spacing:-2px;
+    }
+
+    .hero h1 span{
+        letter-spacing:5px;
+    }
+
+    main{
+        padding:65px 0;
+    }
+
+    .section-heading{
+        display:block;
+    }
+
+    .section-heading h2{
+        font-size:38px;
+        margin-bottom:12px;
+    }
+
+    .mountains{
+        grid-template-columns:1fr;
+    }
+
+    .mountain-card{
+        min-height:390px;
+    }
+}
+
+@media(min-width:1000px){
+
+    .mountain-card:first-child{
+        grid-column:span 2;
+        min-height:500px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= HERO ================= -->
+
+<header>
+
+    <div class="mountain-bg"></div>
+
+    <div class="hero">
+
+        <div class="small-title">
+            EAST JAVA • INDONESIA
+        </div>
+
+        <h1>
+            7 SUMMIT
+            <span>EAST JAVA</span>
+        </h1>
+
+        <p>
+            Seven mountains. Seven journeys.
+            One wishlist that refuses to stay a wishlist.
+        </p>
+
+        <a href="#wishlist" class="explore-btn">
+            EXPLORE WISHLIST ↓
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- ================= CONTENT ================= -->
+
+<main id="wishlist">
+
+    <div class="section-heading">
+
+        <div>
+            <h2>My Wishlist</h2>
+        </div>
+
+        <p>
+            Tandai setiap gunung yang sudah kamu taklukkan.
+            Progress akan tersimpan otomatis di perangkat ini.
+        </p>
+
+    </div>
+
+
+    <!-- PROGRESS -->
+
+    <div class="progress-box">
+
+        <div class="progress-top">
+
+            <strong>
+                SUMMIT PROGRESS
+            </strong>
+
+            <span id="progressText">
+                0 / 7
+            </span>
+
+        </div>
+
+        <div class="progress-track">
+
+            <div
+                class="progress-bar"
+                id="progressBar">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MOUNTAINS -->
+
+    <div class="mountains">
+
+
+        <!-- SEMERU -->
+
+        <article class="mountain-card" data-id="semeru">
+
+            <div class="card-image semeru"></div>
+            <div class="card-overlay"></div>
+
+            <div class="card-content">
+
+                <div class="number">
+                    01 / 07
+                </div>
+
+                <h3>Semeru</h3>
+
+                <div class="height">
+                    3.676 MDPL
+                </div>
+
+                <div class="card-bottom">
+
+                    <div class="status">
+                        NOT CLIMBED
+                    </div>
+
+                    <button
+                        class="check-button"
+                        onclick="toggleMountain('semeru')">
+                        ✓
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- RAUNG -->
+
+        <article class="mountain-card" data-id="raung">
+
+            <div class="card-image raung"></div>
+            <div class="card-overlay"></div>
+
+            <div class="card-content">
+
+                <div class="number">
+                    02 / 07
+                </div>
+
+                <h3>Raung</h3>
+
+                <div class="height">
+                    3.344 MDPL
+                </div>
+
+                <div class="card-bottom">
+
+                    <div class="status">
+                        NOT CLIMBED
+                    </div>
+
+                    <button
+                        class="check-button"
+                        onclick="toggleMountain('raung')">
+                        ✓
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- ARJUNO -->
+
+        <article class="mountain-card" data-id="arjuno">
+
+            <div class="card-image arjuno"></div>
+            <div class="card-overlay"></div>
+
+            <div class="card-content">
+
+                <div class="number">
+                    03 / 07
+                </div>
+
+                <h3>Arjuno</h3>
+
+                <div class="height">
+                    3.339 MDPL
+                </div>
+
+                <div class="card-bottom">
+
+                    <div class="status">
+                        NOT CLIMBED
+                    </div>
+
+                    <button
+                        class="check-button"
+                        onclick="toggleMountain('arjuno')">
+                        ✓
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- LAWU -->
+
+        <article class="mountain-card" data-id="lawu">
+
+            <div class="card-image lawu"></div>
+            <div class="card-overlay"></div>
+
+            <div class="card-content">
+
+                <div class="number">
+                    04 / 07
+                </div>
+
+                <h3>Lawu</h3>
+
+                <div class="height">
+                    3.265 MDPL
+                </div>
+
+                <div class="card-bottom">
+
+                    <div class="status">
+                        NOT CLIMBED
+                    </div>
+
+                    <button
+                        class="check-button"
+                        onclick="toggleMountain('lawu')">
+                        ✓
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- WELIRANG -->
+
+        <article class="mountain-card" data-id="welirang">
+
+            <div class="card-image welirang"></div>
+            <div class="card-overlay"></div>
+
+            <div class="card-content">
+
+                <div class="number">
+                    05 / 07
+                </div>
+
+                <h3>Welirang</h3>
+
+                <div class="height">
+                    3.156 MDPL
+                </div>
+
+                <div class="card-bottom">
+
+                    <div class="status">
+                        NOT CLIMBED
+                    </div>
+
+                    <button
+                        class="check-button"
+                        onclick="toggleMountain('welirang')">
+                        ✓
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- ARGOPURO -->
+
+        <article class="mountain-card" data-id="argopuro">
+
+            <div class="card-image argopuro"></div>
+            <div class="card-overlay"></div>
+
+            <div class="card-content">
+
+                <div class="number">
+                    06 / 07
+                </div>
+
+                <h3>Argopuro</h3>
+
+                <div class="height">
+                    3.088 MDPL
+                </div>
+
+                <div class="card-bottom">
+
+                    <div class="status">
+                        NOT CLIMBED
+                    </div>
+
+                    <button
+                        class="check-button"
+                        onclick="toggleMountain('argopuro')">
+                        ✓
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- BUTAK -->
+
+        <article class="mountain-card" data-id="butak">
+
+            <div class="card-image butak"></div>
+            <div class="card-overlay"></div>
+
+            <div class="card-content">
+
+                <div class="number">
+                    07 / 07
+                </div>
+
+                <h3>Butak</h3>
+
+                <div class="height">
+                    2.868 MDPL
+                </div>
+
+                <div class="card-bottom">
+
+                    <div class="status">
+                        NOT CLIMBED
+                    </div>
+
+                    <button
+                        class="check-button"
+                        onclick="toggleMountain('butak')">
+                        ✓
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </div>
+
+
+    <div class="reset-area">
+
+        <button
+            class="reset-btn"
+            onclick="resetWishlist()">
+            RESET WISHLIST
+        </button>
+
+    </div>
+
+</main>
+
+
+<footer>
+
+    7 SUMMIT EAST JAVA
+    <br><br>
+    <strong>CHASE THE SUMMIT • KEEP THE MEMORY</strong>
+
+</footer>
+
+
+<script>
+
+const mountains = [
+    "semeru",
+    "raung",
+    "arjuno",
+    "lawu",
+    "welirang",
+    "argopuro",
+    "butak"
+];
+
+let completed =
+    JSON.parse(
+        localStorage.getItem("eastJavaSummit")
+    ) || [];
+
+
+function toggleMountain(id){
+
+    if(completed.includes(id)){
+
+        completed =
+            completed.filter(
+                mountain => mountain !== id
+            );
+
+    }else{
+
+        completed.push(id);
+
+    }
+
+    saveWishlist();
+    updateUI();
+
+}
+
+
+function saveWishlist(){
+
+    localStorage.setItem(
+        "eastJavaSummit",
+        JSON.stringify(completed)
+    );
+
+}
+
+
+function updateUI(){
+
+    mountains.forEach(id => {
+
+        const card =
+            document.querySelector(
+                `[data-id="${id}"]`
+            );
+
+        if(!card) return;
+
+        const status =
+            card.querySelector(".status");
+
+        if(completed.includes(id)){
+
+            card.classList.add("completed");
+
+            status.textContent =
+                "SUMMIT COMPLETED";
+
+        }else{
+
+            card.classList.remove("completed");
+
+            status.textContent =
+                "NOT CLIMBED";
+
+        }
+
+    });
+
+
+    const total =
+        mountains.length;
+
+    const done =
+        completed.length;
+
+    const percentage =
+        (done / total) * 100;
+
+
+    document.getElementById(
+        "progressText"
+    ).textContent =
+        `${done} / ${total}`;
+
+
+    document.getElementById(
+        "progressBar"
+    ).style.width =
+        percentage + "%";
+
+}
+
+
+function resetWishlist(){
+
+    if(
+        confirm(
+            "Reset semua progress 7 Summit?"
+        )
+    ){
+
+        completed = [];
+
+        saveWishlist();
+        updateUI();
+
+    }
+
+}
+
+
+updateUI();
+
+</script>
+
+</body>
+</html>
