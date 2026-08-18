@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>7 Summit East Java</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#080808;
+    color:#fff;
+    font-family:Arial, Helvetica, sans-serif;
+    padding:20px;
+}
+
+/* HEADER */
+
+.header{
+    max-width:900px;
+    margin:auto;
+    padding:40px 0 30px;
+}
+
+.small{
+    color:#777;
+    font-size:10px;
+    letter-spacing:4px;
+    margin-bottom:15px;
+}
+
+h1{
+    font-size:clamp(50px,10vw,90px);
+    letter-spacing:-5px;
+    line-height:.9;
+}
+
+.subtitle{
+    color:#777;
+    font-size:13px;
+    margin-top:18px;
+}
+
+
+/* PROGRESS */
+
+.progress{
+    max-width:900px;
+    margin:auto;
+    margin-bottom:25px;
+}
+
+.progress-info{
+    display:flex;
+    justify-content:space-between;
+    color:#777;
+    font-size:10px;
+    letter-spacing:1px;
+    margin-bottom:8px;
+}
+
+.bar{
+    height:4px;
+    background:#222;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.bar-fill{
+    height:100%;
+    width:0%;
+    background:#fff;
+    transition:.4s;
+}
+
+
+/* GRID */
+
+.grid{
+    max-width:900px;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+
+/* CARD */
+
+.card{
+    position:relative;
+    min-height:330px;
+
+    background:#111;
+    border:1px solid #222;
+    border-radius:15px;
+
+    overflow:hidden;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-3px);
+    border-color:#444;
+}
+
+.card.done{
+    border-color:#fff;
+}
+
+
+/* DEFAULT BACKGROUND */
+
+.default-photo{
+    position:absolute;
+    inset:0;
+
+    background:
+        linear-gradient(
+            135deg,
+            #292929,
+            #090909
+        );
+}
+
+
+/* IMAGE COVER */
+
+.cover{
+    position:absolute;
+    inset:0;
+
+    background-size:cover;
+    background-position:center;
+
+    transition:.4s;
+}
+
+.card:hover .cover{
+    transform:scale(1.04);
+}
+
+
+/* DARK OVERLAY */
+
+.overlay{
+    position:absolute;
+    inset:0;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(0,0,0,.96),
+            rgba(0,0,0,.15) 75%
+        );
+}
+
+
+/* CONTENT */
+
+.content{
+    position:absolute;
+    left:18px;
+    right:18px;
+    bottom:18px;
+    z-index:5;
+}
+
+.number{
+    color:#aaa;
+    font-size:9px;
+    letter-spacing:3px;
+}
+
+.name{
+    font-size:27px;
+    font-weight:700;
+    margin:5px 0;
+}
+
+.height{
+    color:#aaa;
+    font-size:10px;
+    letter-spacing:2px;
+}
+
+
+/* BUTTONS */
+
+.buttons{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-top:15px;
+}
+
+.check{
+    width:38px;
+    height:38px;
+
+    border-radius:50%;
+    border:1px solid #555;
+
+    background:rgba(0,0,0,.5);
+    color:#fff;
+
+    cursor:pointer;
+    font-size:16px;
+
+    transition:.25s;
+}
+
+.check:hover{
+    background:#fff;
+    color:#000;
+}
+
+.card.done .check{
+    background:#fff;
+    color:#000;
+}
+
+
+/* ADD PHOTO */
+
+.add-photo{
+    height:38px;
+
+    padding:0 14px;
+
+    border:1px solid #444;
+    border-radius:30px;
+
+    background:rgba(0,0,0,.55);
+    color:#fff;
+
+    cursor:pointer;
+
+    font-size:10px;
+    letter-spacing:1px;
+
+    transition:.25s;
+}
+
+.add-photo:hover{
+    background:#fff;
+    color:#000;
+}
+
+
+/* PHOTO COUNT */
+
+.photo-count{
+    margin-left:auto;
+
+    color:#aaa;
+    font-size:9px;
+}
+
+
+/* GALLERY */
+
+.gallery{
+    position:absolute;
+    top:12px;
+    left:12px;
+    right:12px;
+
+    display:flex;
+    gap:6px;
+
+    z-index:10;
+
+    overflow-x:auto;
+
+    scrollbar-width:none;
+}
+
+.gallery::-webkit-scrollbar{
+    display:none;
+}
+
+.gallery-item{
+    position:relative;
+
+    min-width:58px;
+    width:58px;
+    height:58px;
+
+    border-radius:8px;
+    overflow:hidden;
+
+    border:1px solid rgba(255,255,255,.3);
+
+    background:#111;
+}
+
+.gallery-item img{
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+}
+
+
+/* DELETE PHOTO */
+
+.delete-photo{
+    position:absolute;
+
+    top:3px;
+    right:3px;
+
+    width:18px;
+    height:18px;
+
+    border:none;
+    border-radius:50%;
+
+    background:rgba(0,0,0,.8);
+    color:white;
+
+    font-size:10px;
+
+    cursor:pointer;
+}
+
+
+/* FOOTER */
+
+footer{
+    max-width:900px;
+    margin:40px auto 10px;
+
+    padding-top:20px;
+
+    border-top:1px solid #222;
+
+    color:#555;
+
+    font-size:9px;
+    letter-spacing:2px;
+}
+
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    body{
+        padding:15px;
+    }
+
+    .header{
+        padding:35px 0 25px;
+    }
+
+    h1{
+        font-size:57px;
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .card{
+        min-height:320px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <div class="small">
+        EAST JAVA • INDONESIA
+    </div>
+
+    <h1>
+        7 SUMMIT
+    </h1>
+
+    <div class="subtitle">
+        My East Java mountain wishlist.
+    </div>
+
+</div>
+
+
+<!-- PROGRESS -->
+
+<div class="progress">
+
+    <div class="progress-info">
+
+        <span>
+            SUMMIT PROGRESS
+        </span>
+
+        <span id="count">
+            0 / 7
+        </span>
+
+    </div>
+
+    <div class="bar">
+
+        <div
+            class="bar-fill"
+            id="bar">
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MOUNTAINS -->
+
+<div class="grid">
+
+
+<!-- SEMERU -->
+
+<div class="card" data-name="semeru">
+
+    <div class="default-photo"></div>
+
+    <div class="cover" id="cover-semeru"></div>
+
+    <div class="gallery" id="gallery-semeru"></div>
+
+    <div class="overlay"></div>
+
+    <div class="content">
+
+        <div class="number">
+            01
+        </div>
+
+        <div class="name">
+            SEMERU
+        </div>
+
+        <div class="height">
+            3.676 MDPL
+        </div>
+
+        <div class="buttons">
+
+            <button
+                class="check"
+                onclick="toggleSummit('semeru')">
+                ✓
+            </button>
+
+            <button
+                class="add-photo"
+                onclick="choosePhoto('semeru')">
+                + FOTO
+            </button>
+
+            <span
+                class="photo-count"
+                id="count-semeru">
+                0 FOTO
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- RAUNG -->
+
+<div class="card" data-name="raung">
+
+    <div class="default-photo"></div>
+
+    <div class="cover" id="cover-raung"></div>
+
+    <div class="gallery" id="gallery-raung"></div>
+
+    <div class="overlay"></div>
+
+    <div class="content">
+
+        <div class="number">
+            02
+        </div>
+
+        <div class="name">
+            RAUNG
+        </div>
+
+        <div class="height">
+            3.344 MDPL
+        </div>
+
+        <div class="buttons">
+
+            <button
+                class="check"
+                onclick="toggleSummit('raung')">
+                ✓
+            </button>
+
+            <button
+                class="add-photo"
+                onclick="choosePhoto('raung')">
+                + FOTO
+            </button>
+
+            <span
+                class="photo-count"
+                id="count-raung">
+                0 FOTO
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ARJUNO -->
+
+<div class="card" data-name="arjuno">
+
+    <div class="default-photo"></div>
+
+    <div class="cover" id="cover-arjuno"></div>
+
+    <div class="gallery" id="gallery-arjuno"></div>
+
+    <div class="overlay"></div>
+
+    <div class="content">
+
+        <div class="number">
+            03
+        </div>
+
+        <div class="name">
+            ARJUNO
+        </div>
+
+        <div class="height">
+            3.339 MDPL
+        </div>
+
+        <div class="buttons">
+
+            <button
+                class="check"
+                onclick="toggleSummit('arjuno')">
+                ✓
+            </button>
+
+            <button
+                class="add-photo"
+                onclick="choosePhoto('arjuno')">
+                + FOTO
+            </button>
+
+            <span
+                class="photo-count"
+                id="count-arjuno">
+                0 FOTO
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- LAWU -->
+
+<div class="card" data-name="lawu">
+
+    <div class="default-photo"></div>
+
+    <div class="cover" id="cover-lawu"></div>
+
+    <div class="gallery" id="gallery-lawu"></div>
+
+    <div class="overlay"></div>
+
+    <div class="content">
+
+        <div class="number">
+            04
+        </div>
+
+        <div class="name">
+            LAWU
+        </div>
+
+        <div class="height">
+            3.265 MDPL
+        </div>
+
+        <div class="buttons">
+
+            <button
+                class="check"
+                onclick="toggleSummit('lawu')">
+                ✓
+            </button>
+
+            <button
+                class="add-photo"
+                onclick="choosePhoto('lawu')">
+                + FOTO
+            </button>
+
+            <span
+                class="photo-count"
+                id="count-lawu">
+                0 FOTO
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- WELIRANG -->
+
+<div class="card" data-name="welirang">
+
+    <div class="default-photo"></div>
+
+    <div class="cover" id="cover-welirang"></div>
+
+    <div class="gallery" id="gallery-welirang"></div>
+
+    <div class="overlay"></div>
+
+    <div class="content">
+
+        <div class="number">
+            05
+        </div>
+
+        <div class="name">
+            WELIRANG
+        </div>
+
+        <div class="height">
+            3.156 MDPL
+        </div>
+
+        <div class="buttons">
+
+            <button
+                class="check"
+                onclick="toggleSummit('welirang')">
+                ✓
+            </button>
+
+            <button
+                class="add-photo"
+                onclick="choosePhoto('welirang')">
+                + FOTO
+            </button>
+
+            <span
+                class="photo-count"
+                id="count-welirang">
+                0 FOTO
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ARGOPURO -->
+
+<div class="card" data-name="argopuro">
+
+    <div class="default-photo"></div>
+
+    <div class="cover" id="cover-argopuro"></div>
+
+    <div class="gallery" id="gallery-argopuro"></div>
+
+    <div class="overlay"></div>
+
+    <div class="content">
+
+        <div class="number">
+            06
+        </div>
+
+        <div class="name">
+            ARGOPURO
+        </div>
+
+        <div class="height">
+            3.088 MDPL
+        </div>
+
+        <div class="buttons">
+
+            <button
+                class="check"
+                onclick="toggleSummit('argopuro')">
+                ✓
+            </button>
+
+            <button
+                class="add-photo"
+                onclick="choosePhoto('argopuro')">
+                + FOTO
+            </button>
+
+            <span
+                class="photo-count"
+                id="count-argopuro">
+                0 FOTO
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- BUTAK -->
+
+<div class="card" data-name="butak">
+
+    <div class="default-photo"></div>
+
+    <div class="cover" id="cover-butak"></div>
+
+    <div class="gallery" id="gallery-butak"></div>
+
+    <div class="overlay"></div>
+
+    <div class="content">
+
+        <div class="number">
+            07
+        </div>
+
+        <div class="name">
+            BUTAK
+        </div>
+
+        <div class="height">
+            2.868 MDPL
+        </div>
+
+        <div class="buttons">
+
+            <button
+                class="check"
+                onclick="toggleSummit('butak')">
+                ✓
+            </button>
+
+            <button
+                class="add-photo"
+                onclick="choosePhoto('butak')">
+                + FOTO
+            </button>
+
+            <span
+                class="photo-count"
+                id="count-butak">
+                0 FOTO
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</div>
+
+
+<footer>
+    7 SUMMIT EAST JAVA © 2026
+</footer>
+
+
+<!-- INPUT FOTO TERSEMBUNYI -->
+
+<input
+    type="file"
+    id="photoInput"
+    accept="image/*"
+    multiple
+    style="display:none">
+
+
+<script>
+
+/* =========================
+   DATA
+========================= */
+
+const mountains = [
+    "semeru",
+    "raung",
+    "arjuno",
+    "lawu",
+    "welirang",
+    "argopuro",
+    "butak"
+];
+
+
+let selectedMountain = null;
+
+
+/* =========================
+   SUMMIT DATA
+========================= */
+
+let completed =
+    JSON.parse(
+        localStorage.getItem("summitWishlist")
+    ) || [];
+
+
+/* =========================
+   PHOTO DATA
+========================= */
+
+let photos =
+    JSON.parse(
+        localStorage.getItem("summitPhotos")
+    ) || {};
+
+
+/* =========================
+   PILIH FOTO
+========================= */
+
+function choosePhoto(mountain){
+
+    selectedMountain = mountain;
+
+    document
+        .getElementById("photoInput")
+        .click();
+
+}
+
+
+/* =========================
+   INPUT FOTO
+========================= */
+
+document
+.getElementById("photoInput")
+.addEventListener(
+    "change",
+    function(){
+
+        if(!selectedMountain)
+            return;
+
+        const files =
+            Array.from(this.files);
+
+        if(!photos[selectedMountain]){
+            photos[selectedMountain] = [];
+        }
+
+
+        files.forEach(file => {
+
+            const reader =
+                new FileReader();
+
+            reader.onload = function(e){
+
+                photos[selectedMountain].push(
+                    e.target.result
+                );
+
+                savePhotos();
+
+                renderPhotos(
+                    selectedMountain
+                );
+
+            };
+
+            reader.readAsDataURL(file);
+
+        });
+
+
+        this.value = "";
+
+    }
+);
+
+
+/* =========================
+   SIMPAN FOTO
+========================= */
+
+function savePhotos(){
+
+    localStorage.setItem(
+        "summitPhotos",
+        JSON.stringify(photos)
+    );
+
+}
+
+
+/* =========================
+   TAMPILKAN FOTO
+========================= */
+
+function renderPhotos(mountain){
+
+    const gallery =
+        document.getElementById(
+            "gallery-" + mountain
+        );
+
+    const cover =
+        document.getElementById(
+            "cover-" + mountain
+        );
+
+    const counter =
+        document.getElementById(
+            "count-" + mountain
+        );
+
+
+    gallery.innerHTML = "";
+
+
+    const list =
+        photos[mountain] || [];
+
+
+    /* FOTO UTAMA */
+
+    if(list.length > 0){
+
+        cover.style.backgroundImage =
+            `url("${list[0]}")`;
+
+    }else{
+
+        cover.style.backgroundImage =
+            "none";
+
+    }
+
+
+    /* JUMLAH FOTO */
+
+    counter.textContent =
+        `${list.length} FOTO`;
+
+
+    /* GALLERY */
+
+    list.forEach(
+        (image,index) => {
+
+            const item =
+                document.createElement(
+                    "div"
+                );
+
+            item.className =
+                "gallery-item";
+
+
+            const img =
+                document.createElement(
+                    "img"
+                );
+
+            img.src = image;
+
+
+            /* Klik thumbnail */
+
+            img.onclick = function(){
+
+                cover.style.backgroundImage =
+                    `url("${image}")`;
+
+            };
+
+
+            /* Tombol hapus */
+
+            const deleteButton =
+                document.createElement(
+                    "button"
+                );
+
+            deleteButton.className =
+                "delete-photo";
+
+            deleteButton.innerHTML =
+                "×";
+
+
+            deleteButton.onclick =
+                function(event){
+
+                    event.stopPropagation();
+
+                    deletePhoto(
+                        mountain,
+                        index
+                    );
+
+                };
+
+
+            item.appendChild(img);
+
+            item.appendChild(
+                deleteButton
+            );
+
+            gallery.appendChild(item);
+
+        }
+    );
+
+}
+
+
+/* =========================
+   HAPUS FOTO
+========================= */
+
+function deletePhoto(
+    mountain,
+    index
+){
+
+    if(
+        !confirm(
+            "Hapus foto ini?"
+        )
+    ){
+        return;
+    }
+
+
+    photos[mountain].splice(
+        index,
+        1
+    );
+
+
+    savePhotos();
+
+    renderPhotos(
+        mountain
+    );
+
+}
+
+
+/* =========================
+   SUMMIT CHECK
+========================= */
+
+function toggleSummit(mountain){
+
+    if(
+        completed.includes(
+            mountain
+        )
+    ){
+
+        completed =
+            completed.filter(
+                item =>
+                    item !== mountain
+            );
+
+    }else{
+
+        completed.push(
+            mountain
+        );
+
+    }
+
+
+    localStorage.setItem(
+        "summitWishlist",
+        JSON.stringify(completed)
+    );
+
+
+    updateProgress();
+
+}
+
+
+/* =========================
+   PROGRESS
+========================= */
+
+function updateProgress(){
+
+    const cards =
+        document.querySelectorAll(
+            ".card"
+        );
+
+
+    cards.forEach(card => {
+
+        const name =
+            card.dataset.name;
+
+
+        if(
+            completed.includes(name)
+        ){
+
+            card.classList.add(
+                "done"
+            );
+
+        }else{
+
+            card.classList.remove(
+                "done"
+            );
+
+        }
+
+    });
+
+
+    const done =
+        completed.length;
+
+    const total =
+        mountains.length;
+
+
+    document.getElementById(
+        "count"
+    ).textContent =
+        `${done} / ${total}`;
+
+
+    document.getElementById(
+        "bar"
+    ).style.width =
+        `${(done / total) * 100}%`;
+
+}
+
+
+/* =========================
+   LOAD DATA
+========================= */
+
+mountains.forEach(
+    mountain => {
+
+        renderPhotos(
+            mountain
+        );
+
+    }
+);
+
+
+updateProgress();
+
+</script>
+
+</body>
+</html>
