@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MusangKu | Musang Pilihan</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#080808;
+    color:white;
+}
+
+/* NAVBAR */
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:100;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 7%;
+    background:rgba(8,8,8,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid #222;
+}
+
+.logo{
+    font-size:23px;
+    font-weight:bold;
+}
+
+.logo span{
+    color:#ff9f1c;
+}
+
+nav a{
+    color:#bbb;
+    text-decoration:none;
+    margin-left:20px;
+    font-size:14px;
+}
+
+nav a:hover{
+    color:#ff9f1c;
+}
+
+/* MUSIC */
+
+.music{
+    padding:20px 7%;
+    background:#0d0d0d;
+    border-bottom:1px solid #222;
+}
+
+.music-box{
+    max-width:700px;
+    margin:auto;
+    text-align:center;
+}
+
+.music h3{
+    margin-bottom:12px;
+    font-size:16px;
+}
+
+.soundcloud{
+    width:100%;
+    height:100px;
+    border:0;
+    border-radius:12px;
+}
+
+/* HERO */
+
+.hero{
+    min-height:75vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:70px 7%;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,.5),
+        rgba(0,0,0,.9)
+    ),
+    url("foto-musang.jpg");
+
+    background-size:cover;
+    background-position:center;
+}
+
+.hero-content{
+    max-width:750px;
+}
+
+.badge{
+    display:inline-block;
+    padding:7px 14px;
+    border:1px solid #ff9f1c;
+    border-radius:30px;
+    color:#ff9f1c;
+    font-size:12px;
+    margin-bottom:18px;
+}
+
+.hero h1{
+    font-size:clamp(45px,8vw,75px);
+    margin-bottom:20px;
+}
+
+.hero h1 span{
+    color:#ff9f1c;
+}
+
+.hero p{
+    color:#ccc;
+    line-height:1.7;
+    font-size:17px;
+}
+
+.price{
+    margin-top:20px;
+    font-size:30px;
+    font-weight:bold;
+}
+
+.price span{
+    color:#ff9f1c;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:25px;
+    padding:13px 25px;
+    background:#ff9f1c;
+    color:#111;
+    text-decoration:none;
+    font-weight:bold;
+    border-radius:30px;
+}
+
+/* PRODUK */
+
+section{
+    padding:70px 7%;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.title h2{
+    font-size:35px;
+    margin-bottom:8px;
+}
+
+.title p{
+    color:#888;
+}
+
+.product{
+    max-width:1000px;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:35px;
+
+    align-items:center;
+}
+
+.product-image{
+    height:450px;
+    border-radius:20px;
+    overflow:hidden;
+    background:#111;
+}
+
+.product-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.product-info h2{
+    font-size:38px;
+}
+
+.subtitle{
+    color:#ff9f1c;
+    margin:7px 0 20px;
+}
+
+.description{
+    color:#aaa;
+    line-height:1.8;
+}
+
+.details{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-top:22px;
+}
+
+.detail{
+    background:#111;
+    padding:14px;
+    border-radius:10px;
+    border:1px solid #222;
+}
+
+.detail small{
+    display:block;
+    color:#777;
+    margin-bottom:5px;
+}
+
+.detail strong{
+    color:#eee;
+}
+
+/* KEUNGGULAN */
+
+.points{
+    max-width:900px;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.point{
+    background:#111;
+    border:1px solid #222;
+    padding:25px 18px;
+    border-radius:15px;
+    text-align:center;
+}
+
+.point .icon{
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.point h3{
+    margin-bottom:8px;
+}
+
+.point p{
+    color:#888;
+    font-size:14px;
+    line-height:1.6;
+}
+
+/* KONTAK */
+
+.contact{
+    text-align:center;
+    background:#0d0d0d;
+}
+
+.contact p{
+    color:#888;
+    max-width:550px;
+    margin:10px auto;
+    line-height:1.6;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:25px;
+    color:#666;
+    border-top:1px solid #222;
+}
+
+footer span{
+    color:#ff9f1c;
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+    nav{
+        padding:15px 5%;
+    }
+
+    nav div:last-child{
+        display:none;
+    }
+
+    section{
+        padding:55px 5%;
+    }
+
+    .product{
+        grid-template-columns:1fr;
+    }
+
+    .product-image{
+        height:350px;
+    }
+
+    .points{
+        grid-template-columns:1fr;
+    }
+
+    .details{
+        grid-template-columns:1fr;
+    }
+
+    .hero{
+        min-height:70vh;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">
+        Musang<span>Ku</span>
+    </div>
+
+    <div>
+        <a href="#produk">Produk</a>
+        <a href="#detail">Detail</a>
+        <a href="#kontak">Kontak</a>
+    </div>
+
+</nav>
+
+
+<!-- MUSIK DI ATAS -->
+
+<div class="music">
+
+    <div class="music-box">
+
+        <h3>🎵 Musik</h3>
+
+        <iframe
+            class="soundcloud"
+            scrolling="no"
+            frameborder="no"
+            allow="autoplay"
+            src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/naoya-sakamata/atmospheric-leaves-emotional-piano-music-naoya-sakamata&color=%23ff9f1c&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false">
+        </iframe>
+
+    </div>
+
+</div>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            MUSANG PILIHAN
+        </div>
+
+        <h1>
+            Musang <span>Pandan</span>
+        </h1>
+
+        <p>
+            Musang peliharaan yang ditawarkan kepada
+            pemilik baru yang siap memberikan perawatan
+            dan perhatian dengan baik.
+        </p>
+
+        <div class="price">
+            Rp <span>1.500.000</span>
+        </div>
+
+        <a href="#produk" class="btn">
+            Lihat Musang
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- PRODUK -->
+
+<section id="produk">
+
+    <div class="title">
+
+        <h2>Kenalan Yuk</h2>
+
+        <p>
+            Informasi singkat mengenai musang yang dijual.
+        </p>
+
+    </div>
+
+
+    <div class="product">
+
+
+        <!-- FOTO -->
+
+        <div class="product-image">
+
+            <img
+                src="https://cdn.phototourl.com/free/2026-08-22-4cc8ef1d-20eb-4660-a843-057907558133.jpg"
+                alt="Musang Pandan">
+
+        </div>
+
+
+        <!-- INFORMASI -->
+
+        <div class="product-info">
+
+            <h2>Musang Pandan</h2>
+
+            <div class="subtitle">
+                Paradoxurus hermaphroditus
+            </div>
+
+            <p class="description">
+
+                Musang ini ditawarkan kepada pemilik baru
+                yang benar-benar siap memberikan perawatan
+                yang sesuai.
+
+                <br><br>
+
+                Informasi mengenai umur, jenis kelamin,
+                kondisi, kebiasaan makan, dan karakter dapat
+                diberikan secara terbuka kepada calon pembeli.
+
+                <br><br>
+
+                Sebelum membeli, calon pemilik disarankan
+                memastikan terlebih dahulu bahwa mereka
+                siap merawat musang dalam jangka panjang.
+
+            </p>
+
+
+            <div class="details">
+
+                <div class="detail">
+                    <small>Jenis</small>
+                    <strong>Musang Pandan</strong>
+                </div>
+
+                <div class="detail">
+                    <small>Umur</small>
+                    <strong>[ISI UMUR]</strong>
+                </div>
+
+                <div class="detail">
+                    <small>Jenis Kelamin</small>
+                    <strong>[JANTAN / BETINA]</strong>
+                </div>
+
+                <div class="detail">
+                    <small>Kondisi</small>
+                    <strong>[ISI KONDISI]</strong>
+                </div>
+
+            </div>
+
+
+            <a
+                href="https://wa.me/6285234499921?text=Halo,%20saya%20tertarik%20dengan%20musang%20yang%20ada%20di%20website."
+                target="_blank"
+                class="btn">
+
+                Hubungi Penjual
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DETAIL -->
+
+<section id="detail">
+
+    <div class="title">
+
+        <h2>Kenapa Memilih Musang Ini?</h2>
+
+        <p>
+            Sederhana, jelas, dan tidak kebanyakan drama.
+        </p>
+
+    </div>
+
+
+    <div class="points">
+
+        <div class="point">
+
+            <div class="icon">🦝</div>
+
+            <h3>Informasi Jelas</h3>
+
+            <p>
+                Detail musang dapat ditanyakan
+                sebelum melakukan transaksi.
+            </p>
+
+        </div>
+
+
+        <div class="point">
+
+            <div class="icon">📸</div>
+
+            <h3>Foto Asli</h3>
+
+            <p>
+                Gunakan foto terbaru agar pembeli
+                dapat melihat kondisi sebenarnya.
+            </p>
+
+        </div>
+
+
+        <div class="point">
+
+            <div class="icon">🤝</div>
+
+            <h3>Transaksi Terbuka</h3>
+
+            <p>
+                Pembeli dapat bertanya terlebih dahulu
+                sebelum menentukan keputusan.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- KONTAK -->
+
+<section class="contact" id="kontak">
+
+    <div class="title">
+
+        <h2>Tertarik?</h2>
+
+        <p>
+            Hubungi penjual untuk mengetahui informasi
+            lengkap mengenai musang ini.
+        </p>
+
+        <a
+            href="https://wa.me/6285234499921?text=Halo,%20saya%20ingin%20menanyakan%20musang%20yang%20ada%20di%20website."
+            target="_blank"
+            class="btn">
+
+            WhatsApp Penjual
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    © 2026 <span>MusangKu</span>
+
+</footer>
+
+
+</body>
+</html>
